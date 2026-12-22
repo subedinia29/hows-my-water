@@ -259,3 +259,6 @@ The opening page shows one of three cardinal drawings (intro/bird-1..3.png, crea
 
 ## 2026-12-22: One repo for the code and the live demo
 The live demo now comes from this repo through GitHub Pages, instead of a hand-made one-file copy in `subedinia29/hows-my-water`. One place to update, and the demo always matches the code. The AI helper now turns on only when the app runs on your own computer.
+
+## 2026-12-22: Repo renamed to match the app
+This repo was `water-data-kiosk` and is now `hows-my-water`, the app's name. The old one-file tester repo, which used that name, became `hows-my-water-old`.

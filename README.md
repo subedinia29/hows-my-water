@@ -4,7 +4,7 @@ A web app for the IEEE Tech4Good project (26-T4G-227) with the East Palestine Me
 
 **The app is in `user-friendly/`.** Start with `user-friendly/README.md`.
 
-Try it online: https://subedinia29.github.io/water-data-kiosk/
+Try it online: https://subedinia29.github.io/hows-my-water/
 
 ## What it does
 - Shows real U.S. EPA water test results from East Palestine (Feb 2023 to Aug 2025). Only what is in the EPA file is shown.
