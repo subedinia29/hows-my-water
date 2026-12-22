@@ -569,6 +569,7 @@ window.addEventListener("beforeprint", () => {
 });
 
 // ---------- Report a problem (FR-15) → staff queue ----------
+const isPublicDemo = () => typeof KIOSK_FEATURES !== "undefined" && !!KIOSK_FEATURES.publicDemo;
 function reportProblem() {
   const dlg = $("#report-dialog");
   if (!dlg || typeof dlg.showModal !== "function") {
@@ -577,6 +578,7 @@ function reportProblem() {
     return;
   }
   $("#report-form").reset();
+  $("#report-demo").hidden = !isPublicDemo();
   dlg.showModal();
 }
 $("#report-dialog").addEventListener("close", () => {
@@ -588,7 +590,7 @@ $("#report-dialog").addEventListener("close", () => {
 });
 function saveReport(note) {
   S.reports.push({ id: S.reports.length + 1, ts: new Date().toISOString(), session: sessionId, question: last ? last.question : "", note, status: "new" });
-  save(); toast("Thanks. Staff will see it.");
+  save(); toast(isPublicDemo() ? "Demo only. Nothing was sent." : "Thanks. Staff will see it.");
 }
 
 let toastTimer;
