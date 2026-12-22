@@ -7,5 +7,6 @@ const KIOSK_FEATURES = {
   voice: false,       // "Speak your question" button + answer read aloud. Off: the app is tap-only (2026-12-03). Uses the browser's speech tools.
   ownWords: ["localhost", "127.0.0.1"].includes(location.hostname), // AI helper (Claude) understands questions in everyday words. Needs ai-helper.py running, so it is off on the live demo.
   saveSpots: true,    // People can save sampling spots on their own device. Set false on the shared library kiosk.
+  publicDemo: location.hostname.endsWith(".github.io"), // On the public demo no staff are listening, so help tickets and problem reports say "Demo only".
   aiHelperUrl: "http://localhost:8766/interpret"
 };

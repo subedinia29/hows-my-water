@@ -10,6 +10,9 @@ const defaults = {
 };
 let S;
 try { S = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { S = { ...defaults }; }
+// Damaged saved data must never break the app: any list that isn't a list starts empty.
+for (const k of Object.keys(defaults)) if (Array.isArray(defaults[k]) && !Array.isArray(S[k])) S[k] = [...defaults[k]];
+if (!S.tractCounts || typeof S.tractCounts !== "object") S.tractCounts = {};
 S.suspended = { ...defaults.suspended, ...(S.suspended || {}) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
@@ -149,7 +152,7 @@ function allChemsHTML() {
 // On the shared library kiosk set KIOSK_FEATURES.saveSpots = false: spots then offer "Print this place".
 const SPOTS_KEY = "hmw-saved-spots";
 const spotsOn = () => typeof KIOSK_FEATURES === "undefined" || KIOSK_FEATURES.saveSpots !== false;
-const loadSpots = () => { try { return JSON.parse(localStorage.getItem(SPOTS_KEY)) || []; } catch { return []; } };
+const loadSpots = () => { try { const l = JSON.parse(localStorage.getItem(SPOTS_KEY)); return Array.isArray(l) ? l.filter(x => x && x.site) : []; } catch { return []; } };
 const storeSpots = l => { try { localStorage.setItem(SPOTS_KEY, JSON.stringify(l)); } catch {} };
 const spotRecs = k => DATA.records.filter(r => r.site === k);
 const spotNewest = k => spotRecs(k).reduce((m, r) => r.sampleDate > m ? r.sampleDate : m, "");
@@ -169,19 +172,25 @@ function spotsListHTML() {
   const group = (g, t) => { const l = ks.filter(k => DATA.sites[k].group === g); return l.length ? `<h2>${t} (${l.length})</h2><ul class="q-list">${l.map(k => `<li><button type="button" class="q-btn" data-action="spot" data-site="${esc(k)}">${esc(DATA.sites[k].code || DATA.sites[k].name)}</button></li>`).join("")}</ul>` : ""; };
   return `<h1>Sampling spots</h1><p>EPA names its spots by code. Tap one to see what was found there.</p>${group("streams", "Creeks")}${group("monitoring_wells", "Monitoring wells")}`;
 }
+// EPA often takes two samples at once as a check. Mark the second so it doesn't look like a mistake.
+function repeatNote(list, key) {
+  const seen = new Set();
+  return new Map(list.map(x => { const k = key(x), again = seen.has(k); seen.add(k); return [x, again ? "<br><small>second sample, same result</small>" : ""]; }));
+}
 function spotHTML(k) {
   const site = DATA.sites[k], recs = spotRecs(k), newest = spotNewest(k);
   const list = loadSpots(), mine = list.find(x => x.site === k), isNew = mine && newest > mine.seen;
   if (mine && isNew) { mine.seen = newest; storeSpots(list); }   // seen now
   const found = recs.filter(r => r.detected).sort((a, b) => b.sampleDate.localeCompare(a.sampleDate));
   const name = a => (DATA.analytes[a] || {}).name || a;
+  const again = repeatNote(found, r => [r.sampleDate, r.analyte, r.value, r.unit, r.medium].join("|"));
   const btn = spotsOn() ? `<button type="button" class="btn${mine ? "" : " primary"} wide no-print" data-action="save-spot" data-site="${esc(k)}">${mine ? "★ Saved. Tap to remove" : "☆ Save this spot"}</button>`
     : `<button type="button" class="btn primary wide no-print" data-action="print">Print this place</button>`;
   return `<h1>${esc(site.code || site.name)}</h1><p>${esc(spotKind(k))}</p>
     ${isNew ? `<div class="banner date" role="note"><p><strong>New tests since you saved.</strong></p></div>` : ""}
     <p class="big-result">${recs.length} tests. Newest test: ${esc(fmt(newest))}.</p>${btn}
     ${found.length ? `<h2>What was found here</h2><table class="found-table"><tr><th>Date</th><th>Chemical</th><th>Amount</th></tr>
-      ${found.map(r => `<tr><td>${esc(fmt(r.sampleDate).replace(/^(\w{3})\w*/, "$1"))}</td><td>${esc(name(r.analyte))}</td><td>${esc(r.value)} ${esc(r.unit)}</td></tr>`).join("")}</table>`
+      ${found.map(r => `<tr><td>${esc(fmt(r.sampleDate).replace(/^(\w{3})\w*/, "$1"))}</td><td>${esc(name(r.analyte))}${/free product/i.test(r.medium || "") ? "<br><small>chemical layer, not water</small>" : ""}${again.get(r)}</td><td>${esc(r.value)} ${esc(r.unit)}${r.estimated ? " (est.)" : ""}</td></tr>`).join("")}</table>`
       : `<p>Nothing was found here in any test.</p>`}
     ${citeHTML(Core.citation(recs[0].docId, newest))}${dateBannerHTML({ corpusUpdated: DATA.corpusUpdated, newestSample: newest })}`;
 }
@@ -372,8 +381,8 @@ function amountGraphHTML(r, title) {
   pts.filter(i => !(i.detected && +i.value > 0)).forEach(i => g += `<line x1="${X(ts(i.date))}" x2="${X(ts(i.date))}" y1="${notY - 6}" y2="${notY + 8}" class="g-not"><title>${fmt(i.date)}: not found</title></line>`);
   found.forEach(i => { const x = X(ts(i.date)), y = Y(+i.value), creek = /creek/.test(i.kindOfSample || ""), tip = `<title>${fmt(i.date)}: ${i.value} ${esc(unit)}, ${esc(i.place)}</title>`;
     g += creek ? `<circle cx="${x}" cy="${y}" r="5" class="g-creek">${tip}</circle>` : `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" class="g-well">${tip}</rect>`; });
-  const name = pts[0].analyteName;
-  const summary = `${pts.length} tests from ${fmt(new Date(Math.min(...dates)).toISOString().slice(0, 10))} to ${fmt(new Date(Math.max(...dates)).toISOString().slice(0, 10))}. Found in ${found.length}.`;
+  const name = pts[0].analyteName, days = pts.map(i => i.date).sort();
+  const summary = `${pts.length} tests from ${fmt(days[0])} to ${fmt(days[days.length - 1])}. Found in ${found.length}.`;
   return `<div class="card trend"><h2>${esc(title || `${name} over time`)}</h2><p>${esc(summary)}</p>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${name} amounts over time. ${summary}`)}">${g}</svg>
     <p class="t-key"><span class="nw"><span class="sw g-creek"></span> Creek</span> <span class="nw"><span class="sw g-well"></span> Monitoring well</span> <span class="nw"><span class="sw g-not"></span> Not found</span></p>
@@ -449,10 +458,11 @@ function oneChemHTML(r) {
   const name = all[0].analyteName;
   const short = p => String(p).replace(/^EPA (stream sampling point|monitoring well) /, "");
   const found = all.filter(i => i.detected).sort((a, b) => b.date.localeCompare(a.date));
+  const again = repeatNote(found, i => [i.date, i.place, i.value, i.unit, i.kindOfSample].join("|"));
   const conf = (r.conflicts || []).length ? `<div class="card flag" role="note"><h3>Agencies reported different results</h3>
     <ul>${r.conflicts.flat().map(x => `<li>${esc(x.text)}</li>`).join("")}</ul><p>A librarian can help.</p></div>` : "";
   const table = found.length ? `<h2>When it was found</h2><table class="found-table"><tr><th>Date</th><th>Place</th><th>Amount</th></tr>
-    ${found.map(i => `<tr><td>${esc(fmt(i.date).replace(/^(\w{3})\w*/, "$1"))}</td><td>${esc(short(i.place))}${/free product/i.test(i.kindOfSample || "") ? "<br><small>chemical layer, not water</small>" : ""}</td><td>${esc(i.value)} ${esc(i.unit)}${i.estimated ? " (est.)" : ""}</td></tr>`).join("")}</table>`
+    ${found.map(i => `<tr><td>${esc(fmt(i.date).replace(/^(\w{3})\w*/, "$1"))}</td><td>${esc(short(i.place))}${/free product/i.test(i.kindOfSample || "") ? "<br><small>chemical layer, not water</small>" : ""}${again.get(i)}</td><td>${esc(i.value)} ${esc(i.unit)}${i.estimated ? " (est.)" : ""}</td></tr>`).join("")}</table>`
     : `<p class="big-result">Not found in any test.</p>`;
   const lim = (r.limits || [])[0];
   const limit = lim ? (DATA.mcl[lim.analyte] ? `<div class="limit-line"><p><strong>Federal limit:</strong> ${esc(DATA.mcl[lim.analyte].value)} ${esc(DATA.mcl[lim.analyte].unit)}</p>${citeHTML(lim.cite)}</div>`
@@ -559,6 +569,7 @@ window.addEventListener("beforeprint", () => {
 });
 
 // ---------- Report a problem (FR-15) → staff queue ----------
+const isPublicDemo = () => typeof KIOSK_FEATURES !== "undefined" && !!KIOSK_FEATURES.publicDemo;
 function reportProblem() {
   const dlg = $("#report-dialog");
   if (!dlg || typeof dlg.showModal !== "function") {
@@ -567,6 +578,7 @@ function reportProblem() {
     return;
   }
   $("#report-form").reset();
+  $("#report-demo").hidden = !isPublicDemo();
   dlg.showModal();
 }
 $("#report-dialog").addEventListener("close", () => {
@@ -578,7 +590,7 @@ $("#report-dialog").addEventListener("close", () => {
 });
 function saveReport(note) {
   S.reports.push({ id: S.reports.length + 1, ts: new Date().toISOString(), session: sessionId, question: last ? last.question : "", note, status: "new" });
-  save(); toast("Thanks. Staff will see it.");
+  save(); toast(isPublicDemo() ? "Demo only. Nothing was sent." : "Thanks. Staff will see it.");
 }
 
 let toastTimer;

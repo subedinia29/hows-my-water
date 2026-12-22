@@ -93,6 +93,16 @@ if (!SAMPLE) {
   check(`Every chemical button shows only that chemical's results`, !bad.length, bad.slice(0, 5).join(", "));
 }
 
+// 7c. Every EPA test is counted: two samples with the same result are two tests, not one.
+if (!SAMPLE) {
+  const short = Object.keys(DATA.analytes).filter(a => {
+    const tests = new Set(DATA.records.filter(r => r.analyte === a).map(r => [r.site, r.sampleDate, r.sampleId, r.value, r.detected, r.detectionLimit, r.medium].join("|"))).size;
+    const r = tests && Core.answer(`What are the latest ${DATA.analytes[a].aliases[0]} results?`);
+    return tests && (r.items || []).length + (r.history || []).length !== tests;
+  });
+  check(`Every EPA test is counted for every chemical`, !short.length, short.slice(0, 5).join(", "));
+}
+
 // 8. Street picker: every listed street maps to an area that has results.
 for (const s of DATA.streets) {
   const tract = Core.tractFromAddress(s);

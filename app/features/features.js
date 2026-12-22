@@ -6,8 +6,8 @@
   const F = KIOSK_FEATURES;
   const baseAsk = askQuestion, baseFooter = footer, baseRenderMain = renderMain, baseRenderStaff = renderStaff;
 
-  S.tickets = S.tickets || [];
-  S.ticketSeq = S.ticketSeq || 0;
+  S.tickets = Array.isArray(S.tickets) ? S.tickets : [];
+  S.ticketSeq = Number(S.ticketSeq) || 0;
 
   const logOnly = (q, kind, tier = 1, category = kind) => {
     S.log.push({ id: S.log.length + 1, session: sessionId, ts: new Date().toISOString(), question: q, tier, category, kind });
@@ -112,9 +112,9 @@
     S.tickets.push(t); save();
     app.innerHTML = `<h1>Your help ticket</h1>
       <div class="card ticket"><p>Your number is</p><p class="ticket-num">${t.num}</p>
-      <p class="big-result">Show this number to the librarian at the reference desk.</p>
+      ${F.publicDemo ? `<p class="big-result">Demo only. Nothing is sent.</p><p>In the library, you would show this number at the reference desk.</p>` : `<p class="big-result">Show this number to the librarian at the reference desk.</p>`}
       ${t.question ? `<p><strong>Your question:</strong> ${esc(t.question)}</p>` : ""}
-      <p class="hint">The librarian can see your question on their screen. We don't save your name.</p></div>
+      <p class="hint">${F.publicDemo ? "Your question stays on this device." : "The librarian can see your question on their screen."} We don't save your name.</p></div>
       <div class="row no-print"><button type="button" class="btn primary" data-action="print">Print my ticket</button>
       <button type="button" class="btn" data-feature="back">‹ Go back</button></div>${footer()}`;
     window.scrollTo(0, 0);

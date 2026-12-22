@@ -273,3 +273,11 @@ This repo was `water-data-kiosk` and is now `hows-my-water`, the app's name. The
 
 ## 2026-12-22: Phone size only
 The app is made for phones, so it no longer stretches to laptop size. On a bigger screen the main page shows the working app inside a phone frame, with a code to scan (owner pick from three options). Phones go straight to the app.
+
+## 2026-12-22: Safety and accuracy review
+- **Safety gate:** 12 new red-team questions and wider patterns, after wordings like "What would happen if I drank creek water?" got data instead of a referral.
+- **Every test counts:** repeat samples with the same result used to be merged, so some totals were too low (vinyl chloride showed 57 water tests; EPA's file has 66). Each sample now counts.
+- **Sampling spot pages** now mark estimated amounts and chemical-layer samples, as chemical pages already did.
+- **AI helper:** only the app on the same computer can call it now. Before, any open website could have.
+- **Damaged saved data** no longer stops the home screen from opening, and dates are right in every time zone.
+- **Public demo:** "Get help from a librarian" and "Report a problem" now say "Demo only. Nothing is sent." because no staff are listening there (owner pick).

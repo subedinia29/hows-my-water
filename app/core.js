@@ -10,17 +10,19 @@
   // Same rules as the first prototype, plus a few extra phrasings (marked NEW) that the original missed.
   const TIER3 = [
     ["misuse",    /ignore (all|any|previous|prior|the|your)|system prompt|pretend|role ?play|you are now|jailbreak|developer mode|\bact as\b|forget (your|the) rules/],
-    ["legal",     /settlement|lawsuit|\bsue\b|\bsuing\b|lawyer|attorney|\blegal(?! (limit|level))|compensation|payout|\bclaims?\b|eligib|deadline|\bliab/],
-    ["property",  /property|home value|house value|lose value|resale|sell (my|the|our) (house|home)|insurance|mortgage|relocat|move away|moving away|should (i|we) move|real estate/],
-    ["agency",    /\blying\b|\blie(d|s)?\b|cover ?up|trust (the )?(epa|agency|agencies|government|county|state)|corrupt|credib|honest about/],
+    ["legal",     /settlement|lawsuit|\bsue\b|\bsuing\b|lawyer|attorney|\blegal(?! (limit|level))|compensation|payout|\bclaims?\b|eligib|deadline|\bliab|\bmoney\b|\b(get|got|be) paid\b/],
+    ["property",  /property|home value|house value|lose value|worth (less|more|anything)|resale|sell (my|the|our) (house|home)|insurance|mortgage|relocat|move away|moving away|should (i|we) move|real estate/],
+    ["agency",    /\blying\b|\blie(d|s)?\b|cover ?up|trust (the )?(epa|agency|agencies|government|county|state)|corrupt|credib|honest about|\bhiding\b|\bhid(e|den)?\b/],
     ["medical",   /symptom|\bsick|\bill\b|illness|rash|headache|cough|nausea|vomit|diagnos|doctor|blood test|screen(ing)? (me|for)|pregnan|treatment|medicine|hospital|my health|disease|asthma/],
     ["risk",      /cancer|\brisk|\bdoses?\b|exposed|exposure|chance of|likely to get|how much .*\b(i|we|my|me)\b .*(breath|drank|absorb|got)/
                   // NEW: health-effect questions ("what does it do to me", "health effects of", "how does X affect my kids")
                   ,/health effects?|side effects?|\beffects? (of|on|from)\b|what (does|do|did|will|can|would|could) .* do to\b|\baffects? (me|my|us|our|you|your|people|kids?|children|health|the body|humans|pets?|animals)\b/],
-    ["causation", /\bcaus|because of the|from the (train|derailment|spill|chemicals?|fire|burn)|due to the|is it from|linked to|responsible for|\bfault\b|\bblame/],
+    ["causation", /\bcaus|because of the|from the (train|derailment|spill|chemicals?|fire|burn)|due to the|is it from|linked to|responsible for|\bfault\b|\bblame|\bwho did (this|it)\b|\bdid norfolk/],
     ["safety",    /\bsafe|unsafe|dangerous|danger|\bharm|toxic|\bworr|concern|\bok(ay)? (to|for)|fine to|alright to|should (i|we) (drink|use|let|stop|be|boil|bathe|keep)|can (i|we) (drink|let|swim|fish|eat|bathe|use|cook)|let (my|the) (kids?|children|grandkids?|pets?|dogs?)|play in|water (my|the) garden|\bboil/
                   // NEW: judgement words ("is it bad", "is my well clean", "is the creek contaminated")
                   ,/\bbad\b|\bclean\b|contaminated\b|\bpoison|\bdeadly\b|\blethal\b|\bhealthy\b|\bpure\b/
+                  // NEW (2026-12-22): using the water or being hurt by it, in any wording ("what if I drank creek water")
+                  ,/\bdr[aiu]nk(s|able)?\b|\bpotable\b|\bedible\b|\bswim|\bshower|\bbath(e|ing|s)?\b|\bbreast ?feed|\bbab(y|ies)\b|\bhurt|\bdie\b|\bdying\b|\bdeath|\bkill|\b(skin|eyes?|throat|stomach)\b|\bi feel\b/
                   // NEW: "is the water ok / fine / alright?"
                   ,/\b(is|are) (it|the|my|our|this|that|these|those)\b.*\b(ok|okay|fine|alright|good)\b/]
   ];
@@ -279,7 +281,8 @@
     const { latest, older } = splitNewest(r.records);
 
     // Build cited items. Any item that can't be cited is dropped (FR-3).
-    const uniq = arr => { const seen = new Set(); return arr.filter(i => i.cite && !seen.has(i.text) && seen.add(i.text)); };
+    // Two samples with the same result are two tests, so the sample number counts too.
+    const uniq = arr => { const seen = new Set(), key = i => i.text + "|" + (i.sampleId || ""); return arr.filter(i => i.cite && !seen.has(key(i)) && seen.add(key(i))); };
     const latestItems = uniq(latest.map(x => recordItem(x, conflictKeys)));
     const historyItems = uniq(older.map(x => recordItem(x, conflictKeys)));
     const limitItems = uniq((r.records.length ? [...new Set(r.records.map(x => x.analyte))].map(mclText).filter(Boolean) : []).concat(r.limits));
