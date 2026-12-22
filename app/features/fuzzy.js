@@ -1,5 +1,5 @@
 // "Did you mean?" helpers: fix typos and spot vague questions. Pure functions, no screen code.
-// Runs in the browser and in Node (for test-features.js).
+// Runs in the browser and in Node (for tests/test-features.js).
 (function (root) {
   const D = (typeof DATA !== "undefined") ? DATA : require("../data.js").DATA;
 

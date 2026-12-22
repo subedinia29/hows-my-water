@@ -54,7 +54,7 @@ function footer() {
     <div class="print-only notes-lines"></div><div class="print-only notes-lines"></div><div class="print-only notes-lines"></div>
     <p class="disclaimer no-print">Not medical, legal, or engineering advice.</p>
     <p class="disclaimer print-only">${esc(DATA.disclaimer)}</p>
-    ${DATA.isSample ? `<p class="sample-note">Test version: all data in this web app is made-up sample data.</p>` : DATA.dataNote ? `<p class="sample-note">${esc(DATA.dataNote)}</p>` : ""}
+    ${DATA.dataNote ? `<p class="sample-note">${esc(DATA.dataNote)}</p>` : ""}
     <p class="no-print">${onStaff ? `<a href="#/" class="staff-link">Back to the patron screen</a>` : `<a href="#/staff" class="staff-link">Staff</a>`}</p>
   </footer>`;
 }
@@ -629,7 +629,6 @@ function renderStaff() {
   <details class="more"><summary>Refresh history</summary><ul>${S.refreshLog.map(r => `<li>${esc(r.date)}: signed by ${esc(r.signedBy)} (v${esc(r.version)})</li>`).join("")}</ul></details>
 
   <h2>Data sources</h2>
-  ${DATA.isSample ? `<div class="banner stop"><p><strong>Made-up sample data is ON.</strong> Real data is hidden. Switch it off in data/sample-made-up.js.</p></div>` : ""}
   <ul>${DATA.documents.map(d => `<li>${esc(d.title)} (${esc(d.agency)})</li>`).join("")}</ul>
   ${(DATA.importNotes || []).map(n => `<p class="hint">${esc(n.id)}: ${n.imported} of ${n.sourceRows} rows imported from ${esc(n.sourceFile)} on ${esc(n.importedOn)}.</p>`).join("")}
   ${DATA.missingSources && DATA.missingSources.length ? `<details class="more"><summary>Not added yet (${DATA.missingSources.length})</summary><ul>${DATA.missingSources.map(m => `<li>${esc(m)}</li>`).join("")}</ul></details>` : ""}

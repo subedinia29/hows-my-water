@@ -1,10 +1,10 @@
 // Checks for the user-friendly web app. Run from the repo folder:
-//   node user-friendly/test.js
+//   node tests/test.js
 // Every line should say PASS. If any says FAIL, do not put the change live.
 const path = require("path");
 const SAMPLE = !!process.env.KIOSK_USE_SAMPLE;
-const Core = require(path.join(__dirname, "core.js"));
-const { DATA, EVAL } = require(path.join(__dirname, "data.js"));
+const Core = require(path.join(__dirname, "..", "app", "core.js"));
+const { DATA, EVAL } = require(path.join(__dirname, "..", "app", "data.js"));
 
 let failed = 0;
 const check = (name, ok, detail) => {
@@ -112,8 +112,8 @@ check(`Test result sentences grade ${grade(recText)} (target 8 or lower)`, grade
 
 // 10. Data files: the list in data.js matches the <script> lines in index.html.
 {
-  const html = require("fs").readFileSync(path.join(__dirname, "index.html"), "utf8");
-  const src = require("fs").readFileSync(path.join(__dirname, "data.js"), "utf8");
+  const html = require("fs").readFileSync(path.join(__dirname, "..", "app", "index.html"), "utf8");
+  const src = require("fs").readFileSync(path.join(__dirname, "..", "app", "data.js"), "utf8");
   const files = JSON.parse(src.match(/const DATASET_FILES = (\[.*?\]);/)[1]);
   check(`Every data file in data.js is loaded by index.html`, files.every(f => html.includes(`<script src="${f}"></script>`)), files.join(", "));
 }
@@ -122,12 +122,12 @@ check(`Test result sentences grade ${grade(recText)} (target 8 or lower)`, grade
 // (disclaimer and "I understand. Start.") still comes after it.
 if (!SAMPLE) {
   const fs = require("fs");
-  const introSrc = fs.readFileSync(path.join(__dirname, "intro", "intro.js"), "utf8");
+  const introSrc = fs.readFileSync(path.join(__dirname, "..", "app", "intro", "intro.js"), "utf8");
   check(`Opening page never saves or sends anything`, !/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|document\.cookie|<input|<form/.test(introSrc));
-  const { Intro } = require(path.join(__dirname, "intro", "intro.js"));
+  const { Intro } = require(path.join(__dirname, "..", "app", "intro", "intro.js"));
   Intro.reset(); Intro.click({ dataset: { intro: "next" } });
   check(`Opening page moves on, and "Done" brings it back`, !Intro.pending() && (Intro.reset(), Intro.pending()));
-  const appSrc = fs.readFileSync(path.join(__dirname, "app.js"), "utf8");
+  const appSrc = fs.readFileSync(path.join(__dirname, "..", "app", "app.js"), "utf8");
   check(`Welcome page still shows after the opening page`, /Intro\.render\(app, esc\); return; \}\s*if \(hasIntro\) Intro\.finish\(\);\s*\/\/ FR-14 first-use screen\.\s*if \(!S\.ack \|\| !sessionId\) \{ renderWelcome\(\)/.test(appSrc));
   check(`Emergency mode still comes before the opening page`, appSrc.indexOf("if (S.emergency)") < appSrc.indexOf("Intro.render("));
 }

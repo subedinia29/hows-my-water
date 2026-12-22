@@ -1,6 +1,6 @@
 // MASCOT ART (version 2 opening screens).
 // MASCOT_IMAGES: three cardinal drawings in cream circles. One is picked at random each time the app opens.
-// LICENSE: these come from a stock image; buy the license before public use. The older photo cut-out is cardinals.png.
+// LICENSE: these come from a stock image; buy the license before public use.
 // To use new art: put the files in this folder and change the list. Use [] for the simple drawing below.
 const MASCOT_IMAGES = ["intro/bird-1.png", "intro/bird-2.png", "intro/bird-3.png"];
 const MASCOT_IMAGE = MASCOT_IMAGES.length ? MASCOT_IMAGES[Math.floor(Math.random() * MASCOT_IMAGES.length)] : "";

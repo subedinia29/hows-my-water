@@ -1,12 +1,12 @@
 # Doxygen settings for the "How's My Water?" web app.
-# Run "doxygen" in this folder. Open docs/api/html/index.html to read the result.
+# Run "doxygen docs/Doxyfile" in the main project folder. Open docs/api/html/index.html to read the result.
 PROJECT_NAME           = "How's My Water?"
 PROJECT_BRIEF          = "East Palestine library water-results web app (IEEE Tech4Good 26-T4G-227)"
 OUTPUT_DIRECTORY       = docs/api
-INPUT                  = README.md docs user-friendly/README.md user-friendly/data/README.md DECISIONS.md user-friendly
+INPUT                  = README.md docs app/README.md app/data/README.md app
 FILE_PATTERNS          = *.js *.md *.py
 RECURSIVE              = YES
-EXCLUDE_PATTERNS       = */docs/api/* */data/epa-water-sampling.js */data/raw/* */test.js */test-features.js
+EXCLUDE_PATTERNS       = */docs/api/* */data/epa-water-sampling.js */data/raw/*
 EXTENSION_MAPPING      = js=Java
 USE_MDFILE_AS_MAINPAGE = README.md
 MARKDOWN_SUPPORT       = YES

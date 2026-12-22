@@ -3,14 +3,14 @@
 //   data/epa-water-sampling.js   real U.S. EPA water results (made by tools/import_epa_water.py)
 //   data/location-names.js       everyday names for EPA sampling-point codes (placeholders until confirmed)
 //   data/not-yet-available.js    placeholders for sources the web app doesn't have yet
-//   data/sample-made-up.js       made-up demo data, switched OFF
+// Made-up sample data lives in tests/sample-made-up.js. Only the automatic checks use it.
 // To add, remove or replace a data source: edit DATASET_FILES below AND the matching <script> lines in index.html.
-const DATASET_FILES = ["data/location-names.js", "data/not-yet-available.js", "data/epa-water-sampling.js", "data/sample-made-up.js"];
+const DATASET_FILES = ["data/location-names.js", "data/not-yet-available.js", "data/epa-water-sampling.js"];
 
 const DATA = {
   corpusVersion: "0.3.0",
   corpusUpdated: "2026-11-12",   // date the data files were last refreshed
-  isSample: false,               // set automatically below
+  isSample: false,               // true only when the checks run on sample data
   dataNote: "Data: U.S. EPA water lab results through September 30, 2025.",
 
   // Source documents (FR-1 closed corpus). cadenceDays = expected update interval (FR-18).
@@ -130,7 +130,7 @@ const DATA = {
   knownLimitations: "[PLACEHOLDER: Known Limitations text written by the Expert Review Panel.] Until then: this web app only knows what is in its documents. It cannot tell you if something is safe. It cannot give medical or legal advice. It cannot explain why something happened. It does not have live readings. It only has test results that were already published. EPA names its sampling points by code, so the web app may show a code instead of a place name.",
 
   // Topic buttons and tap-to-ask questions on the main screen.
-  // Every question here is checked by test.js. Run it after any change.
+  // Every question here is checked by tests/test.js. Run it after any change.
   // street: true = the "Near my street" picker. warn: true = red border (questions the web app refers on).
   topics: [
     { id: "newest", label: "Newest results", sub: "Latest tests", questions: [
@@ -186,8 +186,7 @@ const DATA = {
       const m = require(path.join(__dirname, f));
       if (f.endsWith("location-names.js")) names = m; else sets.push(m);
     }
-    const sample = sets.find(d => d.sample);
-    if (sample && process.env.KIOSK_USE_SAMPLE) sample.enabled = true;
+    if (process.env.KIOSK_USE_SAMPLE) sets.push({ ...require(path.join(__dirname, "..", "tests", "sample-made-up.js")), enabled: true });
   }
   const useSample = sets.some(d => d.sample && d.enabled);
   const active = sets.filter(d => d.enabled !== false && !(useSample && d.real));

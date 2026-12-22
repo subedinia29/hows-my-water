@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Water Test Results</title>
+<script>
+// Made for phones: on a bigger screen, show the app inside the phone frame on the main page.
+if (self === top && Math.min(screen.width, screen.height) >= 600 && /\/app\/(index\.html)?$/.test(location.pathname))
+  location.replace("../index.html" + location.hash);
+</script>
 <link rel="stylesheet" href="styles.css">
 <!-- EXTRA FEATURES (Project 3.2). To remove: delete this line and the 4 script lines below marked EXTRA FEATURES, then the features/ folder. -->
 <link rel="stylesheet" href="features/features.css">
@@ -64,7 +69,6 @@
 <script src="data/location-names.js"></script>
 <script src="data/not-yet-available.js"></script>
 <script src="data/epa-water-sampling.js"></script>
-<script src="data/sample-made-up.js"></script>
 <script src="data.js"></script>
 <script src="core.js"></script>
 <!-- OPENING SCREENS (version 2) -->
