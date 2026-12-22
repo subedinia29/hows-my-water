@@ -4,7 +4,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `app/`. R
 
 ## 1. Purpose and users
 - **R1.1** Residents of East Palestine, Ohio look up official EPA water test results from after the 2023 train derailment.
-- **R1.2** Main users are residents on their own phones, including older and low-vision people. It also works on a library computer.
+- **R1.2** Main users are residents on their own phones, including older and low-vision people. On a bigger screen the same phone version shows inside a phone frame.
 - **R1.3** The app answers only from official documents, cites every answer, and sends health, safety and legal questions to a person.
 
 ## 2. Hard rules (must never break)

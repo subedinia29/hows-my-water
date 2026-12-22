@@ -23,8 +23,8 @@ This folder is the version of the web app meant for patrons: older residents, pe
    ```bash
    python3 -m http.server 8765
    ```
-3. In a browser, go to `http://localhost:8765/app/`
-4. Staff page: `http://localhost:8765/app/#/staff`
+3. In a browser, go to `http://localhost:8765/`. On a computer the app shows inside a phone frame
+4. Staff page: `http://localhost:8765/#/staff`
 5. To try it on a phone on the same Wi-Fi, use `http://<your computer's IP>:8765/app/`
 
 Double-clicking `index.html` also works. Nothing is sent to the internet.

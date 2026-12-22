@@ -270,3 +270,6 @@ This repo was `water-data-kiosk` and is now `hows-my-water`, the app's name. The
 - Removed because the app didn't use them: the old cardinal photo (`cardinals.png`) and the kiosk suggestions note.
 - The made-up sample data moved to `tests/`. The app no longer loads it, so visitors can only ever see real EPA data.
 - The safety and privacy rules now have their own page, `docs/SAFETY-RULES.md`.
+
+## 2026-12-22: Phone size only
+The app is made for phones, so it no longer stretches to laptop size. On a bigger screen the main page shows the working app inside a phone frame, with a code to scan (owner pick from three options). Phones go straight to the app.
