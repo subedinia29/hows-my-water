@@ -6,8 +6,8 @@
   const F = KIOSK_FEATURES;
   const baseAsk = askQuestion, baseFooter = footer, baseRenderMain = renderMain, baseRenderStaff = renderStaff;
 
-  S.tickets = S.tickets || [];
-  S.ticketSeq = S.ticketSeq || 0;
+  S.tickets = Array.isArray(S.tickets) ? S.tickets : [];
+  S.ticketSeq = Number(S.ticketSeq) || 0;
 
   const logOnly = (q, kind, tier = 1, category = kind) => {
     S.log.push({ id: S.log.length + 1, session: sessionId, ts: new Date().toISOString(), question: q, tier, category, kind });

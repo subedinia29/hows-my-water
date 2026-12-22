@@ -20,6 +20,10 @@ import anthropic
 
 PORT = 8766
 MODEL = "claude-opus-5-5"
+# Only the app running on this computer may use the helper. Without this, any website open in
+# the browser could send questions here and spend the API key's money.
+ALLOWED_ORIGINS = {"http://localhost:8765", "http://127.0.0.1:8765"}
+MAX_BODY = 100_000  # bytes
 client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
 
 SYSTEM = (
@@ -59,8 +63,11 @@ class Handler(BaseHTTPRequestHandler):
         data = json.dumps(body).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        origin = self.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Vary", "Origin")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -71,8 +78,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/interpret":
             return self._send(404, {"error": "not found"})
+        if self.headers.get("Origin") not in ALLOWED_ORIGINS:
+            return self._send(403, {"error": "only the app on this computer can use this"})
         try:
-            body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            length = int(self.headers.get("Content-Length", 0))
+            if not 0 < length <= MAX_BODY:
+                return self._send(400, {"error": "bad request"})
+            body = json.loads(self.rfile.read(length))
             question = str(body.get("question", ""))[:500]
             options = [str(o)[:200] for o in body.get("options", [])][:100]
             if not question or not options:
@@ -84,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(502, {"error": "API key missing or not valid"})
         except anthropic.APIStatusError as e:
             self._send(502, {"error": f"Claude API error {e.status_code}"})
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, AttributeError):
             self._send(400, {"error": "bad request"})
 
     def log_message(self, fmt, *args):  # don't print questions to the console
