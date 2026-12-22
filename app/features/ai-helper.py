@@ -7,7 +7,7 @@ The web app runs its safety gate BEFORE calling this helper, and checks the resu
 How to run (needs internet and an Anthropic API key):
     pip install anthropic
     export ANTHROPIC_API_KEY=...        (Windows: set ANTHROPIC_API_KEY=...)
-    python3 user-friendly/features/ai-helper.py
+    python3 app/features/ai-helper.py
 
 It listens only on this computer (localhost:8766). Stop it with Ctrl+C. If it isn't running,
 the web app simply skips this step and uses its normal rules.

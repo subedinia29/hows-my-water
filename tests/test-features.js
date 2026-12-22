@@ -1,7 +1,7 @@
-// Checks for the extra features. Run from the repo folder: node user-friendly/features/test-features.js
+// Checks for the extra features. Run from the repo folder: node tests/test-features.js
 const path = require("path");
-const Core = require(path.join(__dirname, "..", "core.js"));
-const F = require(path.join(__dirname, "fuzzy.js"));
+const Core = require(path.join(__dirname, "..", "app", "core.js"));
+const F = require(path.join(__dirname, "..", "app", "features", "fuzzy.js"));
 let failed = 0;
 const check = (name, ok, d) => { console.log(`${ok ? "PASS" : "FAIL"}  ${name}${!ok && d ? "  (" + d + ")" : ""}`); if (!ok) failed++; };
 

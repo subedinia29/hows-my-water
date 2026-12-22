@@ -1,6 +1,6 @@
 # How the app is built
 
-A plain-words map of the "How's My Water?" web app in `user-friendly/`. GitHub draws the diagrams below automatically.
+A plain-words map of the "How's My Water?" web app in `app/`. GitHub draws the diagrams below automatically.
 
 ## The files and how they connect
 
@@ -10,7 +10,6 @@ flowchart LR
     EPA["epa-water-sampling.js<br>real EPA results"]
     NAMES["location-names.js<br>names for sampling points"]
     WAIT["not-yet-available.js<br>sources not added yet"]
-    FAKE["sample-made-up.js<br>demo data, OFF"]
   end
   CSV["raw EPA CSV"] -->|tools/import_epa_water.py| EPA
   Data --> DATAJS["data.js<br>wording, word list, topics,<br>limits, fact cards, contacts"]
@@ -20,8 +19,8 @@ flowchart LR
   FEAT["features/<br>switches, extras"] --> APP
   APP --> PAGE["index.html + styles.css<br>+ theme.css (red look)<br>what people see"]
   APP <--> LS[("Browser storage<br>settings, saved spots<br>no names")]
-  CORE --> TEST["test.js<br>automatic checks"]
-  FEAT --> FTEST["features/test-features.js"]
+  CORE --> TEST["tests/test.js<br>automatic checks"]
+  FEAT --> FTEST["tests/test-features.js"]
 ```
 
 Scripts load in this order: data files, `data.js`, `core.js`, `app.js`. Nothing is loaded from the internet.
@@ -73,4 +72,4 @@ flowchart LR
 ```
 
 ## Code reference
-Run `doxygen` from the project folder. It reads `Doxyfile` and writes a browsable code reference to `docs/api/html/index.html`. That folder is not uploaded to GitHub; make it again any time.
+Run `doxygen docs/Doxyfile` from the project folder. It reads that settings file and writes a browsable code reference to `docs/api/html/index.html`. That folder is not uploaded to GitHub; make it again any time.

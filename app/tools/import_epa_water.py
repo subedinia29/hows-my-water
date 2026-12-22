@@ -4,10 +4,10 @@ Source page: https://www.epa.gov/east-palestine-oh-train-derailment/water-sampli
 CSV link on that page: "EPA Lab Results: Water (through 09/30/2025) - East Palestine, OH Response (csv)"
 
 How to update when EPA posts a new CSV:
-  1. Download the new CSV into user-friendly/data/raw/
-  2. Run:   python3 user-friendly/tools/import_epa_water.py user-friendly/data/raw/<new file>.csv
-  3. Run:   node user-friendly/test.js
-This rewrites user-friendly/data/epa-water-sampling.js. It never touches location-names.js,
+  1. Download the new CSV into app/data/raw/
+  2. Run:   python3 app/tools/import_epa_water.py app/data/raw/<new file>.csv
+  3. Run:   node tests/test.js
+This rewrites app/data/epa-water-sampling.js. It never touches location-names.js,
 so names typed in by hand are kept. New location codes are added there as placeholders.
 """
 import csv

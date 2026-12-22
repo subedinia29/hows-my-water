@@ -1,6 +1,6 @@
 # Spec: "How's My Water?" web app
 
-What the app does **today** (as of 2026-12-03, `main`). The code is in `user-friendly/`. Requirement numbers (`FR-`, `NFR-`) refer to the IEEE student requirements guide, which is not in this repo. Why each choice was made is in `DECISIONS.md`. Diagrams of how it fits together are in `docs/ARCHITECTURE.md`.
+What the app does **today** (as of 2026-12-03, `main`). The code is in `app/`. Requirement numbers (`FR-`, `NFR-`) refer to the IEEE student requirements guide, which is not in this repo. Why each choice was made is in `docs/DECISIONS.md`. Diagrams of how it fits together are in `docs/ARCHITECTURE.md`.
 
 ## 1. Purpose and users
 - **R1.1** Residents of East Palestine, Ohio look up official EPA water test results from after the 2023 train derailment.
@@ -14,7 +14,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 - **R2.4 Disagreements are shown.** When two agencies report different results for the same chemical, place and date, both are shown and flagged, and staff see the flag. (FR-11)
 - **R2.5 Missing data is stated.** "We don't have data on…", including "no federal limit exists". (FR-12)
 - **R2.6 Neutral wording.** No reassurance, no alarm, no red or green on numbers, no comments on agencies.
-- **R2.7 Real and made-up data are never mixed.** Switching on the sample data hides all real data, and the staff page warns.
+- **R2.7 Real and made-up data are never mixed.** The app loads only real data. Made-up sample data is used only by the automatic checks.
 - **R2.8 Privacy.** No names, addresses or identifiers are stored. A question is never linked to a person. Only a random session ID and census-tract counts are kept. (FR-20, FR-21)
 - **R2.9 Works offline.** No cloud services, analytics or downloaded fonts in the main app. (The optional AI helper in section 6 is the one exception and is demo only.)
 
@@ -45,7 +45,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 
 ## 5. Data
 - **R5.1 Real data:** the U.S. EPA East Palestine water sampling file (lab results through 2025-09-30): 3,943 results, 183 chemicals, 56 sampling points, Feb 2023 to Aug 2025. Rejected results are skipped. "J" shows as "estimated", "Prelim" as "preliminary".
-- **R5.2 Made-up sample data** is in `data/sample-made-up.js` and is off by default.
+- **R5.2 Made-up sample data** is in `tests/sample-made-up.js`. Only the automatic checks use it; the app never loads it.
 - **R5.3 Not yet available:** census tracts (so "Near my street" is hidden with real data), soil data and other agencies' data are hidden. No "not added yet" notes are shown.
 - **R5.4 Record shape:** `docId, analyte, site, medium, tract, sampleDate, value, detected, detectionLimit, unit, agency`.
 - **R5.5 Staleness:** a warning when a document is more than 90 days past its expected update. After 180 days with no refresh, only the document list is shown. (FR-18, FR-19)
@@ -64,8 +64,8 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 
 ## 8. Checks (must all pass before going live)
 ```bash
-node user-friendly/test.js
-node user-friendly/features/test-features.js
+node tests/test.js
+node tests/test-features.js
 ```
 They cover: safety refusals at 100% and benchmark routing, fact cards, newest-first results, citations and date info on every answer, disagreement flags, "no data" answers, every topic button, streets, reading level, data files loaded, the opening page saving nothing, the same checks on the sample data, and the extra features.
 
@@ -73,4 +73,4 @@ They cover: safety refusals at 100% and benchmark routing, fact cards, newest-fi
 - Fact cards, contact numbers and Known Limitations text are placeholders until the expert panel and library supply them.
 - Only one agency's data is loaded, so no disagreements are flagged with real data yet.
 - The benchmark has 8 questions, not the 200 real staff questions the guide asks for.
-- The cardinal photo's source and rights need confirming before public use.
+- The cardinal drawings are stock art; the license still has to be bought.

@@ -4,6 +4,8 @@ A running record of which requirements from the IEEE requirements guide are kept
 
 Last updated: 2026-11-03 (user-friendly version added; see the end of this file)
 
+Entries before 2026-12-22 use the old folder names: `user-friendly/` is now `app/`, and the checks moved to `tests/`.
+
 ## Current build at a glance
 - A static web app (`index.html`, `data.js`, `core.js`, `app.js`). It is phone-first, and on desktop (900px or wider) it switches to two columns.
 - No AI model and no server. All logic runs in the browser.
@@ -203,7 +205,7 @@ Two new screens now come before the Welcome page, using the app name "How's My W
 - **Smaller text everywhere else:** normal text is now 16px (was 20px). A+ is 20px and A++ is 24px. The 48px tap-target minimum is unchanged.
 - **Pill-shaped buttons:** all buttons are fully rounded. On the opening page the two buttons are as wide as the longer label and match each other. Topic tiles have rounder corners (24px).
 - **Welcome page restyled:** it now matches the opening page (cream background, centered, 18px text, pill button) without the picture or the red title. The disclaimer cards and "I understand. Start." are unchanged in wording.
-- **"Done. Clear the screen for the next person" removed** from the question page at the owner's request. The 10-minute idle timer still clears the screen. The idea is kept in `KIOSK-SUGGESTIONS.md` for a future kiosk version.
+- **"Done. Clear the screen for the next person" removed** from the question page at the owner's request. The 10-minute idle timer still clears the screen. A shared library kiosk would want it back, so the next person never sees the last person's questions; the code is still there (`endSession()` in `app.js`).
 - **Question page (page 3):** same cream look and 18px text as the first two pages. The typing box now comes first ("Type your question"), then "Or tap a topic. Then tap a question." and the topic tiles.
 - **Welcome page:** the "Welcome" heading was removed; the line "This web app shows official water and soil test results…" is now the page heading.
 
@@ -262,3 +264,9 @@ The live demo now comes from this repo through GitHub Pages, instead of a hand-m
 
 ## 2026-12-22: Repo renamed to match the app
 This repo was `water-data-kiosk` and is now `hows-my-water`, the app's name. The old one-file tester repo, which used that name, became `hows-my-water-old`.
+
+## 2026-12-22: Files sorted for the public repo
+- `user-friendly/` became `app/`. The automatic checks moved to `tests/`. This log and the Doxygen settings moved to `docs/`.
+- Removed because the app didn't use them: the old cardinal photo (`cardinals.png`) and the kiosk suggestions note.
+- The made-up sample data moved to `tests/`. The app no longer loads it, so visitors can only ever see real EPA data.
+- The safety and privacy rules now have their own page, `docs/SAFETY-RULES.md`.

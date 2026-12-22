@@ -35,12 +35,12 @@ Extra features, each with an on/off switch in `features/config.js`.
    ```bash
    python3 -m http.server 8765
    ```
-   Then open `http://localhost:8765/user-friendly/`.
+   Then open `http://localhost:8765/app/`.
 2. Optional, for the AI helper: in a second Terminal window, run:
    ```bash
    pip install anthropic
    export ANTHROPIC_API_KEY=your-key-here
-   python3 user-friendly/features/ai-helper.py
+   python3 app/features/ai-helper.py
    ```
 3. Try these, typed into "Or type your own question":
    - `what is vinly cloride`: Did you mean?
@@ -54,16 +54,16 @@ Extra features, each with an on/off switch in `features/config.js`.
 Open `features/config.js` and change any `true` to `false`. Nothing else needs to change.
 
 ## Remove all of it
-1. In `user-friendly/index.html`, delete the lines marked **EXTRA FEATURES**: one stylesheet line near the top, and the comment plus 3 script lines at the bottom.
-2. Delete the `user-friendly/features/` folder.
+1. In `app/index.html`, delete the lines marked **EXTRA FEATURES**: one stylesheet line near the top, and the comment plus 3 script lines at the bottom.
+2. Delete the `app/features/` folder.
 
 The web app then works exactly as before. This was tested.
 
 ## Checks
 ```bash
-node user-friendly/features/test-features.js
+node tests/test-features.js
 ```
 ```bash
-node user-friendly/test.js
+node tests/test.js
 ```
 Both must end with "passed".

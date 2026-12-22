@@ -15,7 +15,7 @@ This folder is the version of the web app meant for patrons: older residents, pe
 - **Done button.** It clears the screen for the next person. The screen also clears itself after 10 minutes with no touch.
 
 ## How to open it
-1. Open Terminal and go to the project folder (the one that holds this `user-friendly` folder). For example:
+1. Open Terminal and go to the project folder (the one that holds this `app` folder). For example:
    ```bash
    cd ~/Desktop/water-data-app
    ```
@@ -23,9 +23,9 @@ This folder is the version of the web app meant for patrons: older residents, pe
    ```bash
    python3 -m http.server 8765
    ```
-3. In a browser, go to `http://localhost:8765/user-friendly/`
-4. Staff page: `http://localhost:8765/user-friendly/#/staff`
-5. To try it on a phone on the same Wi-Fi, use `http://<your computer's IP>:8765/user-friendly/`
+3. In a browser, go to `http://localhost:8765/app/`
+4. Staff page: `http://localhost:8765/app/#/staff`
+5. To try it on a phone on the same Wi-Fi, use `http://<your computer's IP>:8765/app/`
 
 Double-clicking `index.html` also works. Nothing is sent to the internet.
 
@@ -40,15 +40,15 @@ Double-clicking `index.html` also works. Nothing is sent to the internet.
 | `data.js` | **All the words and settings:** reports, test results, chemicals, places, limits, word list, fact cards, who-to-call cards, disclaimer, topic buttons and their questions, test questions | Most changes happen here |
 | `core.js` | The "brain": safety check, finding results, sentence templates, tests | Changing how questions are understood |
 | `app.js` | The screens: patron screens, staff page, printing, reports | Changing what screens show |
-| `test.js` | Automatic checks | Run after every change |
+| `../tests/` | Automatic checks | Run after every change |
 | `intro/` | The red "How's My Water?" opening page | Changing the opening page |
 | `features/` | Extras and their switches (`config.js`): saved spots, librarian help ticket, spelling fixes, read aloud (off), AI helper (off online) | Rarely |
 
 ## Before you put any change live
 Run the checks. In Terminal, from the project folder:
 ```bash
-node user-friendly/test.js
-node user-friendly/features/test-features.js
+node tests/test.js
+node tests/test-features.js
 ```
 Every line must say **PASS**, and the last line must say **All checks passed.** If anything says FAIL, don't use the change. Ask the project team.
 
@@ -69,7 +69,7 @@ Wording and settings are in `data.js`; test results are in `data/` (see `data/RE
 - **Reset the web app's saved info:** open the browser's developer console and run `localStorage.clear()`, then reload. This clears reports, counts, saved spots and staff settings on that one browser.
 
 ## Adding or updating data
-All test results are in the `data/` folder, one file per source. `data/README.md` explains how to update the EPA data, add a new source, name a sampling point, remove a source, or switch on the made-up demo data. Real and made-up data are never mixed.
+All test results are in the `data/` folder, one file per source. `data/README.md` explains how to update the EPA data, add a new source, name a sampling point, or remove a source. Made-up sample data is used only by the automatic checks in `tests/`.
 
 ## Staff page (`#/staff`)
 - **Kill switch:** turns questions off right away. Patrons then only see the list of reports.
@@ -90,7 +90,4 @@ All test results are in the `data/` folder, one file per source. `data/README.md
 - If nothing matches, say "We don't have data on that."
 - Nothing is sent to the internet. No names or addresses are stored.
 
-See `../DECISIONS.md` for why things work the way they do.
-
-## Saved versions to compare
-Single-file snapshots such as `version 1.html` sit in the main folder on the owner's Mac (not uploaded to GitHub). Double-click one to open it. They are copies, so they do **not** update by themselves.
+See `../docs/DECISIONS.md` for why things work the way they do.
