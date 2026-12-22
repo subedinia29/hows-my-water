@@ -2,7 +2,7 @@
 
 Extra features, each with an on/off switch in `features/config.js`.
 
-**Note (2026-12-03):** the app is now tap-only, with no typing box. Features 1, 2 and 4 only matter if typing is brought back; "Speak your question" is off (`voice: false`), and the tester site turns the AI helper off.
+**Note (2026-12-03):** the app is now tap-only, with no typing box. Features 1, 2 and 4 only matter if typing is brought back; "Speak your question" is off (`voice: false`), and the AI helper is off on the live demo.
 
 ## The features
 
