@@ -256,3 +256,6 @@ READMEs, spec, architecture diagrams (new saved-spots diagram), FEATURES.md and 
 
 ## 2026-12-03: Random cardinal on the opening page
 The opening page shows one of three cardinal drawings (intro/bird-1..3.png, cream circles), picked at random on each open. The art comes from a stock image: the license must be bought before public use. The older photo cut-out (cardinals.png) stays in the folder.
+
+## 2026-12-22: One repo for the code and the live demo
+The live demo now comes from this repo through GitHub Pages, instead of a hand-made one-file copy in `subedinia29/hows-my-water`. One place to update, and the demo always matches the code. The AI helper now turns on only when the app runs on your own computer.

@@ -4,7 +4,7 @@ A web app for the IEEE Tech4Good project (26-T4G-227) with the East Palestine Me
 
 **The app is in `user-friendly/`.** Start with `user-friendly/README.md`.
 
-Try it online (tester copy): https://subedinia29.github.io/hows-my-water/
+Try it online: https://subedinia29.github.io/water-data-kiosk/
 
 ## What it does
 - Shows real U.S. EPA water test results from East Palestine (Feb 2023 to Aug 2025). Only what is in the EPA file is shown.
@@ -28,8 +28,8 @@ node user-friendly/features/test-features.js
 ```
 Both must say everything passed.
 
-## Updating the tester copy
-The tester site is one file, `index.html`, in the `subedinia29/hows-my-water` repo. It is `user-friendly/index.html` with every CSS and script file pasted in and the AI helper switched off. Rebuild and push it after app changes testers should see.
+## Updating the live demo
+GitHub Pages serves the demo straight from this repo's `main` branch, so it updates by itself a minute or two after a change is merged. The `index.html` in the main folder only sends visitors to `user-friendly/`. The AI helper stays off online; it only turns on when the app runs on your own computer.
 
 ## Other files
 - `docs/spec.md`: what the app does today.

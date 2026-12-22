@@ -53,7 +53,7 @@ What the app does **today** (as of 2026-12-03, `main`). The code is in `user-fri
 ## 6. Extra features (can be switched off in `features/config.js`)
 - **R6.0 Saved spots** (`saveSpots`), see R3.9.
 - **R6.1 Did you mean?** fixes typos and offers big buttons for vague questions. Misspelled safety questions are still refused.
-- **R6.2 AI helper (demo only):** if a typed question isn't understood, an AI picks one of the app's own known questions. It never writes answers, runs only after the safety gate, needs internet and a key, and is labeled on screen. Off on the tester site and unused now that the app is tap-only.
+- **R6.2 AI helper (demo only):** if a typed question isn't understood, an AI picks one of the app's own known questions. It never writes answers, runs only after the safety gate, needs internet and a key, and is labeled on screen. Off on the live demo and unused now that the app is tap-only.
 - **R6.3 Get help from a librarian:** gives a ticket number. No name is saved.
 - **R6.4 Speak your question:** uses the browser's speech tools and reads the answer aloud. Off (`voice: false`) since the app is tap-only.
 

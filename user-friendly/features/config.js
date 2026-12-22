@@ -5,7 +5,7 @@ const KIOSK_FEATURES = {
   didYouMean: true,   // Fixes typos and asks "Which do you mean?" for vague questions. Offline.
   helpTicket: true,   // "Get help from a librarian" ticket + staff queue. Offline.
   voice: false,       // "Speak your question" button + answer read aloud. Off: the app is tap-only (2026-12-03). Uses the browser's speech tools.
-  ownWords: true,     // AI helper (Claude) understands questions in everyday words. Needs ai-helper.py running.
+  ownWords: ["localhost", "127.0.0.1"].includes(location.hostname), // AI helper (Claude) understands questions in everyday words. Needs ai-helper.py running, so it is off on the live demo.
   saveSpots: true,    // People can save sampling spots on their own device. Set false on the shared library kiosk.
   aiHelperUrl: "http://localhost:8766/interpret"
 };
