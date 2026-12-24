@@ -1,10 +1,20 @@
-# How's My Water? (Water Test Results web app)
+# How's My Water?
 
-A web app for the IEEE Tech4Good project (26-T4G-227) with the East Palestine Memorial Public Library. It helps residents find and read official environmental test results.
+A calm, uncluttered web app that makes complicated EPA water data easy to follow for residents of East Palestine, Ohio, including older people and anyone who isn't comfortable with technology.
 
-**The app is in `app/`.** Start with `app/README.md`.
+**[Try the live app](https://subedinia29.github.io/hows-my-water/)**
 
-Try it online: https://subedinia29.github.io/hows-my-water/
+![Two phone screens. The first lists the main chemicals to tap. The second is a graph of vinyl chloride over time, with 66 tests and 6 where it was found.](docs/images/hows-my-water.webp)
+
+## Why I built it
+
+After the 2023 train derailment, the EPA published thousands of water tests in a file that is hard to read. This app turns 3,943 of those results into simple graphs and short tables. The hard part was balancing strict project requirements with something people would actually want to open, so I cut the science jargon and kept every screen to a few clear choices.
+
+I designed and directed it with Claude Code for the IEEE Tech4Good project (26-T4G-227) with the East Palestine Memorial Public Library.
+
+**Built with:** JavaScript, HTML, CSS, Python and Node.js. No framework and nothing to install.
+
+*This is a working prototype. The contact numbers and some help text are placeholders.*
 
 ## What it does
 - Shows real U.S. EPA water test results from East Palestine (Feb 2023 to Aug 2025). Only what is in the EPA file is shown.
@@ -15,14 +25,15 @@ Try it online: https://subedinia29.github.io/hows-my-water/
 - Health, safety and legal questions go to a "who can help" card. Every answer shows its source and date.
 
 ## How to open it
-1. Open Terminal and run:
+1. Download this repo, open Terminal in the folder that holds it, and run:
    ```bash
-   cd ~/Desktop/water-data-app
+   cd hows-my-water
    python3 -m http.server 8765
    ```
 2. In a browser, go to `http://localhost:8765`. The staff page is `http://localhost:8765/#/staff`.
 
 ## Checks
+Automated tests cover the data, the screens and the safety filter, including 40 questions written to try to get past it.
 ```bash
 node tests/test.js
 node tests/test-features.js
@@ -32,7 +43,8 @@ Both must say everything passed.
 ## Updating the live demo
 GitHub Pages serves the demo straight from this repo's `main` branch, so it updates by itself a minute or two after a change is merged. The `index.html` in the main folder sends phones to `app/` and shows the phone frame on bigger screens. The AI helper stays off online; it only turns on when the app runs on your own computer.
 
-## Other files
+## Where things are
+- `app/`: the app itself. Start with `app/README.md`.
 - `docs/spec.md`: what the app does today.
 - `docs/ARCHITECTURE.md`: diagrams of how the app fits together and how a question is answered.
 - `docs/Doxyfile`: run `doxygen docs/Doxyfile` here to build a code reference in `docs/api/html/index.html`.
